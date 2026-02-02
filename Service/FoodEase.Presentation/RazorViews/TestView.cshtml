@@ -1,0 +1,93 @@
+﻿using System;
+namespace FoodEase.Presentation.RazorViews
+{
+	public class TestView
+	{
+		public TestView()
+		{
+		}
+	}
+}
+
+<tbody>
+    @if (Model.SalesByItem.Result.ItemReports.Count > 0)
+    {
+        @foreach (var item in Model.SalesByItem.Result.Reports)
+        {
+            <tr class="transition duration-300 border bg-app-purple-1 border-app-purple-4 border-opacity-30 text-[15px]">
+                <td class="text-center">@item.Restaurant</td>
+                <td class="text-center">@item.Weeks</td>
+                <td class="text-center">@item.Monday</td>
+                <td class="text-center">@item.Tuesday</td>
+                <td class="text-center">@item.Wednesday</td>
+                <td class="text-center">@item.Thursday</td>
+                <td class="text-center">@item.Friday</td>
+                <td class="text-center">@item.Saturday</td>
+                <td class="text-center">@item.Sunday</td>
+                <td class="text-center">@item.CurrentWeek</td>
+                <td class="text-center">@item.LastWeek</td>
+                <td class="text-center">@item.LifeToDate</td>
+                <td class="text-center">@item.WeeklyDiff</td>
+                <td class="text-center">@item.WeeklyDiffPerc</td>
+            </tr>
+        }
+    }
+    @{ var total = Model.SalesByItem.Result.Total; }
+    <tr class="transition duration-300 border-y-2  bg-app-purple-1 border-app-purple-4 border-opacity-30 pt-6 text-[13px] font-bold">
+        <td class="text-center pt-8 pb-3 text-[16px]"> Total</td>
+        <td></td>
+        <td class="text-center pt-8 pb-3">@total.Monday</td>
+        <td class="text-center pt-8 pb-3">@total.Tuesday</td>
+        <td class="text-center pt-8 pb-3">@total.Wednesday</td>
+        <td class="text-center pt-8 pb-3">@total.Thursday</td>
+        <td class="text-center pt-8 pb-3">@total.Friday</td>
+        <td class="text-center pt-8 pb-3">@total.Saturday</td>
+        <td class="text-center pt-8 pb-3">@total.Sunday</td>
+        <td class="text-center pt-8 pb-3">@total.CurrentWeek</td>
+        <td class="text-center pt-8 pb-3">@total.LastWeek</td>
+        <td class="text-center pt-8 pb-3">@total.LifeToDate</td>
+        <td class="text-center pt-8 pb-3">@total.WeeklyDiff</td>
+        <td class="text-center pt-8 pb-3">@total.WeeklyDiffPerc</td>
+    </tr>
+</tbody>
+
+<p class="mt-[30px]"> Sales</p>
+<div class=" overflow-auto">
+    <table class="table-auto w-full mx-auto mt-8 overflow-scroll text-left border rounded-md border-app-purple-4">
+        <thead class="shadow-2xl bg-app-purple-8">
+            <tr>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">
+                    Restaurant
+                </th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">
+                    Weeks
+                </th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">Mon</th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">Tue</th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">Wed</th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">Thu</th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">Fri</th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">Sat</th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">Sun</th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">
+                    Current
+                    Week
+                </th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">
+                    Last
+                    week
+                </th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">
+                    Life to
+                    Date
+                </th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">
+                    Weekly
+                    Diff
+                </th>
+                <th class="p-4 font-normal tracking-wide uppercase border border-gray-300 text-md ">
+                    % Diff
+                </th>
+            </tr>
+        </thead>
+    </table>

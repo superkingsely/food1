@@ -1,0 +1,150 @@
+@using System.Threading.Tasks
+@using Entities.DataTransferObjects
+@model Entities.ViewModel.OrderEmailViewModel 
+
+<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml">
+<head>
+  <meta charset="utf-8">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet"> <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings xmlns:o="urn:schemas-microsoft-com:office:office">
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <style>
+    td,th,div,p,a,h1,h2,h3,h4,h5,h6 {font-family: "Segoe UI", sans-serif; mso-line-height-rule: exactly;}
+  </style>
+  <![endif]-->
+  <title>Order Details</title>
+</head>
+<body style="margin: 0; width: 100%; background-color: #F4F4F4; padding: 0; -webkit-font-smoothing: antialiased; word-break: break-word">
+  <div style="display: none">
+    View order details
+    &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847;
+  </div>
+  <div role="article" aria-roledescription="email" aria-label="Order Details" lang="en">
+    <div style="margin-top: 20px; margin-bottom: 20px; font-family: Roboto, 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+      <table align="center" border="0" cellpadding="0" cellspacing="0" role="none">
+        <tr>
+          <td style="width: 600px; max-width: 100%; background-color: #fffffe">
+            <table style="width: 100%;" cellpadding="0" cellspacing="0" role="none">
+              <tr>
+                <td>
+                  <div style="overflow-x: hidden; background-color: #fffffe; padding: 20px; color: #04060E">
+                    <div style="width: 152px; margin-bottom: 28px; margin-top: 8px"><img alt src="https://0ork7.mjt.lu/img2/0ork7/74e7f6f1-393d-4c85-8418-e0e398e04039/content" style="max-width: 100%; vertical-align: middle; border: none; border-radius: 0; display: block; outline: none; text-decoration: none; height: auto; width: 100%; font-size: 13px" width="152" height="auto"></div>
+                    <div>
+                      <p style="font-size: 24px; font-weight: 700">
+                        Order Complete
+                      </p>
+                      <p style="margin-top: 12px; margin-bottom: 12px">
+                        Hello  @Model.Name  ,
+                      </p>
+                      <p style="margin-top: 12px; margin-bottom: 12px;">Your order has been completed, enjoy! Find your order receipt below:</p> <br>
+                      <table style="width: 100%; font-size: 14px; color: #55575d" cellpadding="0" cellspacing="0" role="none">
+                        <tr>
+                          <td style="width: 70%;">
+                            <p style="margin-top: 12px; margin-bottom: 12px; font-size: 16px; font-weight: 700; color: #000001">Products</p>
+                          </td>
+                          <td>
+                            <p style="margin-top: 12px; margin-bottom: 12px; text-align: end; font-size: 16px">Bill ID: @Model.OrderSlug</p>
+                          </td>
+                        </tr>
+                        <tr>
+                        @if (Model.Items is not null)
+                        {
+                            <p class="bold">Products</p>
+                            @foreach (var item in Model.Items)
+                            { 
+                                <p><span class="bold"> Item: </span> <span> @item.Quantity x @item.Item</span></p>
+                                @* <p><span class="bold"> Quantity: </span><span>@item.Quantity</span></p> 
+                                <p><span class="bold"> Item: </span><span>@item.Item</span></p> *@
+                                <p><span class="bold"> Amount: </span><span> @item.Amount</span></p>
+                            }
+
+                        }
+                        </tr>
+                      </table>
+                      <hr style="border: none; border-top: 1px dotted #000">
+                      <table style="width: 100%; font-size: 14px; color: #55575d;" cellpadding="0" cellspacing="0" role="none">
+                        <tr>
+                          <td style="width: 70%;">
+                            <p style="margin-top: 12px; margin-bottom: 12px;">Subtotal</p>
+                          </td>
+                          <td>
+                            <p style="margin-top: 12px; margin-bottom: 12px; text-align: end;">@Model.TotalAmount</p>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="width: 70%;">
+                            <p style="margin-top: 12px; margin-bottom: 12px;">Taxes and Charges</p>
+                          </td>
+                          <td>
+                            <p style="margin-top: 12px; margin-bottom: 12px; text-align: end;">@Model.Taxes</p>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="width: 70%;">
+                            <p style="margin-top: 12px; margin-bottom: 12px;">Discount</p>
+                          </td>
+                          <td>
+                            <p style="margin-top: 12px; margin-bottom: 12px; text-align: end;">@Model.Discount</p>
+                          </td>
+                        </tr>
+                      </table>
+                      <hr style="border: none; border-top: 1px dotted #000">
+                      <table style="width: 100%; font-size: 16px;" cellpadding="0" cellspacing="0" role="none">
+                        <tr>
+                          <td style="width: 70%;">
+                            <p style="margin-top: 12px; margin-bottom: 12px; font-size: 16px; font-weight: 700; color: #000001;">Total</p>
+                          </td>
+                          <td>
+                            <p style="margin-top: 12px; margin-bottom: 12px; text-align: end; font-size: 16px; font-weight: 600">@Model.TotalAmount</p>
+                          </td>
+                        </tr>
+                      </table> <br>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="text-align: center; color: #fffffe">
+                  <div style="background-color: #392B58; padding: 20px">
+                    <table align="center" style="border-spacing: 20px" cellpadding="0" cellspacing="0" role="none">
+                      <tr>
+                        <td>
+                          <a href="https://twitter.com/kinglaceng" target="_blank"><img alt="Logo" height="24" src="https://www.mailjet.com/images/theme/v1/icons/ico-social/twitter-x.png" style="max-width: 100%; vertical-align: middle; border-radius: 25px; display: block;" width="24"></a>
+                        </td>
+                        <td><a href="https://www.instagram.com/kinglaceng?igsh=MTc2b3hnbG11d28wbQ%3D%3D&utm_source=qr" target="_blank"><img alt="Logo" height="24" src="https://www.mailjet.com/images/theme/v1/icons/ico-social/instagram.png" style="max-width: 100%; vertical-align: middle; border-radius: 25px; display: block;" width="24"></a></td>
+                        <td><a href="https://wa.link/bqebv0" target="_blank" style="object-fit: contain; object-position: center"><img alt="Logo" src="https://0ork7.mjt.lu/img2/0ork7/ca4bed92-6ae3-4c2d-8d71-3cbfc12fa6e9/content" style="max-width: 100%; vertical-align: middle; display: inline-block; width: 80%"></a></td>
+                      </tr>
+                    </table>
+                    <p style="text-align: center;">
+                      <a href="tel:+07000334466" style="font-size: 12px; color: #fffffe; text-decoration: none">07000334466</a>
+                    </p>
+                    <p style="margin-top: 32px; margin-bottom: 32px; text-align: center; font-size: 12px">
+                      © 2024 Kinglace</p>
+                    <p style="text-align: center; font-size: 12px;">
+                      If you do not wish to receive further
+                      communication like this, <a target="_blank" href="https://kinglace.ng" style="color: #fffffe; text-decoration: none;"><span><strong>unsubscribe
+                                                here</strong></span></a></p>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

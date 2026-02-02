@@ -1,0 +1,49 @@
+﻿using Contracts;
+using LoggingService;
+using Microsoft.EntityFrameworkCore;
+using Repository;
+using Service;
+using Service.Contracts;
+
+namespace FoodEase.Extensions
+{
+    public static class ServiceExtensions
+    {
+        public static void ConfigureCors(this IServiceCollection services) =>
+            services.AddCors(options =>
+            {
+                options.AddPolicy("CorsPolicy",
+                builder => builder.AllowAnyOrigin()
+                .AllowAnyMethod()
+                .AllowAnyHeader());
+            });
+
+        public static void ConfigureCorsWithRestrictions(this IServiceCollection services) =>
+            services.AddCors(options =>
+            {
+                options.AddPolicy("RestrictivePolicy",
+                    builder => builder.WithOrigins("https://example.com")
+                    .WithMethods("POST", "GET")
+                    .WithHeaders("accept", "content-type"));
+            });
+
+        public static void ConfigureIISIntegration(this IServiceCollection services) =>
+            services.Configure<IISOptions>(options =>
+            {
+
+            });
+
+        public static void ConfigureLoggerServices(this IServiceCollection services) =>
+            services.AddSingleton<ILoggerManager, LoggerManager>();
+
+        public static void ConfigureServiceManager(this IServiceCollection services) =>
+            services.AddScoped<IServiceManager, ServiceManager>();
+
+        public static void ConfigureRepositoryManager(this IServiceCollection services) =>
+            services.AddScoped<IRepositoryManager, RepositoryManager>();
+
+        public static void ConfigurePostgresContext(this IServiceCollection services, IConfiguration configuration) =>
+            services.AddDbContext<RepositoryContext>(option =>
+            option.UseNpgsql(configuration.GetConnectionString("postgresConnection")));
+    }
+}

@@ -1,0 +1,17 @@
+using Entities.DatabaseModels;
+using Entities.DataTransferObjects;
+using Entities.DataTransferObjects.Integrations.Synergy;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Service.Contracts
+{
+    public interface IWhatsappNotifService
+    {
+       Task<ServiceResponseModel<bool>> SendNotification(SendOrderNotifDto model);
+    }
+}
+
